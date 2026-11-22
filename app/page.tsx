@@ -1,10 +1,6 @@
+import AddToCartButton from "@/components/AddToCartButton";
 import products from "@/data/products.json";
-
-const inr = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
+import { formatINR } from "@/lib/format";
 
 export default function Home() {
   return (
@@ -28,18 +24,13 @@ export default function Home() {
             </p>
             <div className="mt-4 flex items-center justify-between gap-3">
               <span className="text-xl font-semibold">
-                {inr.format(product.price)}
+                {formatINR(product.price)}
               </span>
               <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
               </span>
             </div>
-            <button
-              type="button"
-              className="mt-4 w-full rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-            >
-              Add to cart
-            </button>
+            <AddToCartButton productId={product.id} stock={product.stock} />
           </li>
         ))}
       </ul>
