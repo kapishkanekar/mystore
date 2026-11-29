@@ -32,6 +32,7 @@ type CartContextValue = {
   increment: (productId: number) => void;
   decrement: (productId: number) => void;
   removeFromCart: (productId: number) => void;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -73,6 +74,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }),
       removeFromCart: (productId) =>
         update((current) => removeItem(current, productId)),
+      clearCart: () => writeCart([]),
     };
   }, [items]);
 

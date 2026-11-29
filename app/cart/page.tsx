@@ -94,6 +94,13 @@ export default function CartPage() {
         <span className="text-lg font-medium">Total</span>
         <span className="text-lg font-semibold">{formatINR(total)}</span>
       </div>
+
+      <Link
+        href="/checkout"
+        className="mt-6 block w-full rounded-lg bg-foreground px-4 py-3 text-center text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+      >
+        Proceed to checkout
+      </Link>
     </main>
   );
 }

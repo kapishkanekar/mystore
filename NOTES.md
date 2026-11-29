@@ -11,11 +11,15 @@
 - Stock limits enforced in cart logic and UI (can't exceed a product's stock).
 - Pure cart logic in `lib/cart.ts` (`calculateTotal` and helpers) for future unit tests.
 - Shared INR formatting in `lib/format.ts`.
+- Checkout page at `/checkout` with a validated form (name, email, phone, address) and an order summary.
+- Pure order validation in `lib/validateOrder.ts` (required fields, email format, 10-digit phone) for future unit tests.
+- `POST /api/orders` re-validates on the server, checks stock, and saves orders to `data/orders.json` with id, timestamp, and status `"pending"`.
+- `GET /api/orders?id=...` returns a saved order for the confirmation page.
+- Order confirmation page at `/order-confirmation?id=...` shows a thank-you message and the order summary.
+- Cart is cleared after a successful order. "Place order" is a fake button with no payment.
 
 ## What's next
 
-- Checkout form
-- Order API route
 - Order status update
 - Admin page
 - Automation
@@ -28,7 +32,7 @@
 - **React:** 19.3.0
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS 4.3.3 (via `@tailwindcss/turbopack`)
-- **Persistence:** Browser `localStorage`
+- **Persistence:** Browser `localStorage` for the cart, `data/orders.json` for orders
 - **Linting:** ESLint 9 with `eslint-config-next`
 
 ## Known bugs
