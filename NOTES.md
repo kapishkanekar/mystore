@@ -42,3 +42,8 @@
 ## Known bugs
 
 - None known at this time.
+
+## Status (29 Nov)
+Done: product list, cart, header/animation, sorting, checkout, orders API, admin page, Discord automation.
+Not done: Jest is NOT set up yet (no "test" script in package.json). Order status logic is not moved to lib/orderStatus.ts yet.
+Next: set up Jest, write unit tests, Playwright test, GitHub Actions CI, Vercel deploy, README.
