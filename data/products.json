@@ -4,55 +4,63 @@
     "name": "Wireless Headphones",
     "price": 2499,
     "description": "Over-ear Bluetooth headphones with 30-hour battery life.",
-    "stock": 12
+    "stock": 12,
+    "addedAt": "2025-01-12"
   },
   {
     "id": 2,
     "name": "Mechanical Keyboard",
     "price": 3799,
     "description": "Compact 75% keyboard with hot-swappable switches.",
-    "stock": 8
+    "stock": 8,
+    "addedAt": "2025-02-03"
   },
   {
     "id": 3,
     "name": "Ergonomic Mouse",
     "price": 1499,
     "description": "Wireless mouse with adjustable DPI and silent clicks.",
-    "stock": 25
+    "stock": 25,
+    "addedAt": "2025-03-18"
   },
   {
     "id": 4,
     "name": "USB-C Hub",
     "price": 2199,
     "description": "7-in-1 hub with HDMI, USB 3.0, and SD card reader.",
-    "stock": 15
+    "stock": 15,
+    "addedAt": "2025-04-07"
   },
   {
     "id": 5,
     "name": "Laptop Stand",
     "price": 1299,
     "description": "Adjustable aluminium stand for better posture.",
-    "stock": 30
+    "stock": 30,
+    "addedAt": "2025-05-22"
   },
   {
     "id": 6,
     "name": "Portable SSD",
     "price": 5299,
     "description": "1TB external SSD with USB-C, up to 1050 MB/s.",
-    "stock": 6
+    "stock": 6,
+    "addedAt": "2025-06-15"
   },
   {
     "id": 7,
     "name": "Desk Lamp",
     "price": 999,
     "description": "LED lamp with three brightness levels and touch control.",
-    "stock": 20
+    "stock": 20,
+    "addedAt": "2025-07-30"
   },
   {
     "id": 8,
     "name": "Webcam 1080p",
     "price": 1899,
     "description": "Full HD webcam with built-in microphone and auto light correction.",
-    "stock": 10
+    "stock": 10,
+    "addedAt": "2025-08-11"
   }
 ]
