@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "id": "c683ec56-9638-4266-ae7b-15b94bafd7f1",
+    "createdAt": "2026-11-29T17:36:25.198Z",
+    "status": "pending",
+    "customer": {
+      "name": "MOD",
+      "email": "kapishkanekars@gmail.com",
+      "phone": "93263-44994",
+      "address": "Yes house, yes road oppostie yes building, flat no yes, yesth floor, yes wing"
+    },
+    "items": [
+      {
+        "id": 5,
+        "name": "Laptop Stand",
+        "price": 1299,
+        "quantity": 1
+      },
+      {
+        "id": 6,
+        "name": "Portable SSD",
+        "price": 5299,
+        "quantity": 2
+      },
+      {
+        "id": 7,
+        "name": "Desk Lamp",
+        "price": 999,
+        "quantity": 1
+      }
+    ],
+    "total": 12896
+  }
+]

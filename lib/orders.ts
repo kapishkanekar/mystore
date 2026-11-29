@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { formatINR } from "@/lib/format";
 import type { OrderInput } from "@/lib/validateOrder";
 
 export type OrderStatus = "pending";
@@ -22,6 +23,7 @@ export type Order = {
 };
 
 const ORDERS_FILE = path.join(process.cwd(), "data", "orders.json");
+const ORDER_LOG_FILE = path.join(process.cwd(), "data", "order-log.txt");
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
@@ -60,4 +62,11 @@ export async function addOrder(order: Order): Promise<Order> {
 export async function getOrderById(id: string): Promise<Order | null> {
   const orders = await readOrders();
   return orders.find((order) => order.id === id) ?? null;
+}
+
+export async function appendOrderLog(order: Order): Promise<void> {
+  const line = `${order.createdAt} | ${order.id} | ${order.customer.name} | ${formatINR(order.total)}\n`;
+
+  await mkdir(path.dirname(ORDER_LOG_FILE), { recursive: true });
+  await appendFile(ORDER_LOG_FILE, line, "utf8");
 }

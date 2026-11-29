@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
-import products from "@/data/products.json";
 import { calculateTotal, getCartLines, type CartItem } from "@/lib/cart";
+import { notifyDiscord } from "@/lib/notify";
 import {
   addOrder,
+  appendOrderLog,
   createOrderId,
   getOrderById,
   type Order,
 } from "@/lib/orders";
+import {
+  applyStockReduction,
+  readProducts,
+  type ProductRecord,
+} from "@/lib/product-store";
 import {
   normalizeOrderInput,
   validateOrder,
@@ -36,6 +42,18 @@ export async function POST(request: Request) {
       error: "Please fix the highlighted fields.",
       errors: fieldErrors,
     });
+  }
+
+  let products: ProductRecord[];
+
+  try {
+    products = await readProducts();
+  } catch (error) {
+    console.error("[orders] Failed to read products.", error);
+    return NextResponse.json(
+      { error: "Could not load products. Please try again." },
+      { status: 500 },
+    );
   }
 
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
@@ -98,6 +116,23 @@ export async function POST(request: Request) {
   };
 
   await addOrder(order);
+
+  let lowStock: ProductRecord[] = [];
+
+  try {
+    const result = await applyStockReduction(cartItems);
+    lowStock = result.lowStock;
+  } catch (error) {
+    console.error("[orders] Failed to reduce stock.", error);
+  }
+
+  try {
+    await appendOrderLog(order);
+  } catch (error) {
+    console.error("[orders] Failed to append order log.", error);
+  }
+
+  await notifyDiscord(order, lowStock);
 
   return NextResponse.json({ id: order.id }, { status: 201 });
 }

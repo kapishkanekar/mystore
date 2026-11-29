@@ -36,7 +36,7 @@
     "name": "Laptop Stand",
     "price": 1299,
     "description": "Adjustable aluminium stand for better posture.",
-    "stock": 30,
+    "stock": 29,
     "addedAt": "2025-05-22"
   },
   {
@@ -44,7 +44,7 @@
     "name": "Portable SSD",
     "price": 5299,
     "description": "1TB external SSD with USB-C, up to 1050 MB/s.",
-    "stock": 6,
+    "stock": 4,
     "addedAt": "2025-06-15"
   },
   {
@@ -52,7 +52,7 @@
     "name": "Desk Lamp",
     "price": 999,
     "description": "LED lamp with three brightness levels and touch control.",
-    "stock": 20,
+    "stock": 19,
     "addedAt": "2025-07-30"
   },
   {

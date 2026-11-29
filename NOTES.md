@@ -19,12 +19,14 @@
 - `GET /api/orders?id=...` returns a saved order for the confirmation page.
 - Order confirmation page at `/order-confirmation?id=...` shows a thank-you message and the order summary.
 - Cart is cleared after a successful order. "Place order" is a fake button with no payment.
+- Order automation on `POST /api/orders`: reduces stock in `data/products.json` (`lib/stock.ts`), appends to `data/order-log.txt`, and sends a Discord webhook notification (`lib/notify.ts`).
+- Webhook failures are logged and never fail the order; a "Low stock" warning is included when an ordered product drops below 5.
+- The Discord webhook URL is read from `DISCORD_WEBHOOK_URL` (set in `.env.local`), never hardcoded.
 
 ## What's next
 
 - Order status update
 - Admin page
-- Automation
 - Jest tests
 - Playwright tests
 
@@ -34,7 +36,7 @@
 - **React:** 19.3.0
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS 4.3.3 (via `@tailwindcss/turbopack`)
-- **Persistence:** Browser `localStorage` for the cart, `data/orders.json` for orders
+- **Persistence:** Browser `localStorage` for the cart, `data/orders.json` for orders, `data/order-log.txt` for the order log
 - **Linting:** ESLint 9 with `eslint-config-next`
 
 ## Known bugs
