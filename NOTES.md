@@ -4,6 +4,8 @@
 
 - Product list page on `/` with 8 products from `data/products.json`.
 - Responsive product card grid (name, description, INR price, stock, Add to cart).
+- Sort dropdown on the product list (Newest addition, In stock, Price high/low), defaulting to newest.
+- Pure sorting logic in `lib/sortProducts.ts` (does not mutate the input) for future unit tests; products include an `addedAt` date.
 - Shopping cart managed in a React context provider (`components/CartProvider.tsx`).
 - Cart persisted to `localStorage` so it survives refreshes, with cross-tab sync.
 - Quantity controls (+/-), remove item, and INR total on `/cart`.
